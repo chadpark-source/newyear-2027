@@ -9,7 +9,7 @@
 <meta property="og:title" content="너의 2027년은? · 별톡끼 신년운세">
 <meta property="og:description" content="참견쟁이 토끼 별톡끼가 네 2027년을 좀 봤느니라. 무료, 가입 없음.">
 <meta property="og:url" content="https://chadpark-source.github.io/newyear-2027/">
-<meta property="og:image" content="https://chadpark-source.github.io/newyear-2027/og.png?v=851d055d">
+<meta property="og:image" content="https://chadpark-source.github.io/newyear-2027/og.png?v=891de502">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,14 +18,15 @@
 <!-- 이 페이지는 자기 파일 말고는 어디에도 연결하지 않는다 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="icon.png">
-<link rel="preload" href="Jua.woff2?v=851d055d" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="sleep.webp?v=851d055d" as="image">
-<link rel="stylesheet" href="style.css?v=851d055d">
+<link rel="preload" href="Jua.woff2?v=891de502" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sleep.webp?v=891de502" as="image">
+<link rel="stylesheet" href="style.css?v=891de502">
 </head>
 <body>
 <main id="app">
   <header id="scene">
     <div id="sky" aria-hidden="true"></div>
+    <div id="title"><h1>2027 신년운세</h1><p>참견쟁이 토끼가 봐 주는 무료 운세</p></div>
     <div id="talk">
       <p id="bubble" hidden></p>
       <p id="heard" class="sr" role="status" aria-live="polite"></p>
@@ -45,18 +46,26 @@
     <div class="sheet">
       <p class="seal">2027 정미년</p>
       <h2 id="summary" tabindex="-1"></h2>
+      <div id="glance"></div>
+      <button class="main save" type="button">카드로 저장하기</button>
       <section><h3>너는 이런 사람</h3><p class="big" id="natureTitle"></p><p id="natureText"></p></section>
+      <div class="aside" id="asideNature"></div>
       <section><h3>2027년은 이런 해</h3><p class="big" id="places"></p><p id="story"></p><p id="under"></p><p id="touch"></p><p id="half"></p></section>
-      <section><h3>네가 물어본 것</h3><div id="mine"></div></section>
-      <section><h3>열두 달 미리 보기</h3><p id="monthsLead"></p><div id="chart" aria-hidden="true"></div><ol id="months"></ol></section>
-      <section><h3>안 물어본 것도 봐 뒀어</h3><div id="others"></div></section>
+      <div class="aside" id="asideYear"></div>
+      <section id="partMine"><h3>네가 물어본 것</h3><div id="mine"></div></section>
+      <div class="aside" id="asideTopic"></div>
+      <section id="partSeasons"><h3>철마다 이렇게 흘러가</h3><div id="seasons"></div></section>
+      <section id="partMonths"><h3>열두 달 미리 보기</h3><p id="monthsLead"></p><div id="chart" aria-hidden="true"></div><ol id="months"></ol></section>
+      <div class="aside" id="asideMonth"></div>
+      <section id="partOthers"><h3 id="othersTitle"></h3><p id="othersLead"></p><div id="others"></div></section>
+      <section id="partRules"><h3>2027년에 지킬 것 세 가지</h3><ul class="todo" id="rules"></ul></section>
       <p id="nag"></p>
       <p class="how">이렇게 봤어요. 생일로 타고난 성향을 보고, 2027년과 달마다의 흐름이 나와 잘 맞는지 견주어 풀이를 골랐어요. 풀이 글은 사람이 읽기 쉽게 미리 써 둔 거예요. 사주에서는 한 해가 2월 4일쯤, 한 달이 매달 초에 바뀌어서 "3월 초~4월 초"처럼 적었어요.</p>
     </div>
     <div class="rod" aria-hidden="true"></div>
     <div class="after">
-      <button class="main" id="save" type="button">결과 카드 저장</button>
-      <div class="two"><button class="sub" id="again" type="button">다른 고민 묻기</button><button class="sub" id="friend" type="button">친구 것도 보기</button></div>
+      <button class="main save" type="button">카드로 저장하기</button>
+      <div class="two"><button class="sub" id="again" type="button">다른 것도 묻기</button><button class="sub" id="friend" type="button">친구 것도 보기</button></div>
       <aside id="promo">
         <img src="icon.png" alt="" width="64" height="64">
         <div><b>별톡끼 앱이 곧 나와요</b><p>매일매일 고민을 들어주는 토끼, 준비 중이에요.</p></div>
@@ -67,7 +76,7 @@
   </article>
 </main>
 
-<div id="boom" hidden><img id="face" src="face.webp?v=851d055d" alt="" loading="lazy"><p id="shout"></p><small>화면을 누르면 넘어가요</small></div>
+<div id="boom" hidden><img id="face" src="face.webp?v=891de502" alt="" loading="lazy"><p id="shout"></p><small>화면을 누르면 넘어가요</small></div>
 
 <dialog id="sheet" aria-label="결과 카드">
   <p>사진을 <b>꾹 눌러</b> 저장해 주세요.</p>
@@ -75,6 +84,6 @@
   <div class="row"><button class="main" id="share" type="button">공유·내려받기</button><button class="sub" id="close" type="button">닫기</button></div>
 </dialog>
 <noscript>이 페이지는 자바스크립트를 켜야 볼 수 있어요.</noscript>
-<script src="app.js?v=851d055d" defer></script>
+<script src="app.js?v=891de502" defer></script>
 </body>
 </html>
