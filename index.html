@@ -9,24 +9,26 @@
 <meta property="og:title" content="너의 2027년은? · 별톡끼 신년운세">
 <meta property="og:description" content="참견쟁이 토끼 별톡끼가 네 2027년을 좀 봤느니라. 무료, 가입 없음.">
 <meta property="og:url" content="https://startokki.pages.dev/">
-<meta property="og:image" content="https://startokki.pages.dev/og.png?v=40f4160a">
+<meta property="og:image" content="https://startokki.pages.dev/og.png?v=faa58bb1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#15184d">
 <meta name="format-detection" content="telephone=no,date=no">
 <!-- 이 페이지는 자기 파일 말고는 어디에도 연결하지 않는다 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="icon.png">
-<link rel="preload" href="Jua.woff2?v=40f4160a" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="sleep.webp?v=40f4160a" as="image">
-<link rel="stylesheet" href="style.css?v=40f4160a">
+<link rel="preload" href="Jua.woff2?v=faa58bb1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sleep.webp?v=faa58bb1" as="image">
+<link rel="stylesheet" href="style.css?v=faa58bb1">
 </head>
 <body>
 <main id="app">
   <header id="scene">
     <div id="sky" aria-hidden="true"></div>
+    <div id="party" aria-hidden="true"></div>
     <div id="title"><h1>2027 신년운세</h1><p>참견쟁이 토끼가 봐 주는 무료 운세</p></div>
+    <p id="cap" aria-hidden="true"></p>
     <div id="talk">
       <p id="bubble" hidden></p>
       <p id="heard" class="sr" role="status" aria-live="polite"></p>
@@ -38,7 +40,7 @@
       <div id="note" hidden></div>
       <p id="me" hidden></p>
     </div>
-    <p id="hint">토끼를 톡 눌러 보세요<small>귀여운 소리도 나와요</small></p>
+    <p id="hint">토끼를 톡 눌러 보세요<small>소리를 켜면 더 재밌어요</small></p>
   </header>
 
   <article id="paper" hidden>
@@ -78,7 +80,9 @@
 </main>
 <button id="sound" type="button" aria-label="소리 끄기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5m0-5l-5 5"/></svg></button>
 
-<div id="boom" hidden><img id="face" src="face.webp?v=40f4160a" alt="" loading="lazy"><p id="shout"></p><small>화면을 누르면 넘어가요</small></div>
+<div id="boom" hidden><img id="face" src="face.webp?v=faa58bb1" alt=""><p id="shout"></p><img id="cheer" src="hero.webp?v=faa58bb1" alt="" loading="lazy"><small>화면을 누르면 넘어가요</small></div>
+
+<canvas id="comic" aria-hidden="true"></canvas>
 
 <dialog id="sheet" aria-label="결과 카드">
   <p>사진을 <b>꾹 눌러</b> 저장해 주세요.</p>
@@ -86,6 +90,6 @@
   <div class="row"><button class="main" id="share" type="button">공유·내려받기</button><button class="sub" id="close" type="button">닫기</button></div>
 </dialog>
 <noscript>이 페이지는 자바스크립트를 켜야 볼 수 있어요.</noscript>
-<script src="app.js?v=40f4160a" defer></script>
+<script src="app.js?v=faa58bb1" defer></script>
 </body>
 </html>
